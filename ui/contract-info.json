@@ -1,0 +1,211 @@
+{
+  "alamatKontrak": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "organisasiA": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "organisasiB": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "orangLuar": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_orgA",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_orgB",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "idUsulan",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "nominal",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "hashBukti",
+          "type": "string"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "pengaju",
+          "type": "address"
+        }
+      ],
+      "name": "UsulanDiajukan",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "idUsulan",
+          "type": "string"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "penyetuju",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum PersetujuanPengeluaran.Status",
+          "name": "statusBaru",
+          "type": "uint8"
+        }
+      ],
+      "name": "UsulanDisetujui",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "_idUsulan",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_nominal",
+          "type": "uint256"
+        },
+        {
+          "internalType": "string",
+          "name": "_hashBukti",
+          "type": "string"
+        }
+      ],
+      "name": "ajukanUsulan",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "ambilSemuaId",
+      "outputs": [
+        {
+          "internalType": "string[]",
+          "name": "",
+          "type": "string[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "_idUsulan",
+          "type": "string"
+        }
+      ],
+      "name": "ambilUsulan",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "idUsulan",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "nominal",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string",
+              "name": "hashBukti",
+              "type": "string"
+            },
+            {
+              "internalType": "address",
+              "name": "pengaju",
+              "type": "address"
+            },
+            {
+              "internalType": "bool",
+              "name": "setujuOrgA",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "setujuOrgB",
+              "type": "bool"
+            },
+            {
+              "internalType": "enum PersetujuanPengeluaran.Status",
+              "name": "status",
+              "type": "uint8"
+            }
+          ],
+          "internalType": "struct PersetujuanPengeluaran.Usulan",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "organisasiA",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "organisasiB",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "_idUsulan",
+          "type": "string"
+        }
+      ],
+      "name": "setujuiUsulan",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ]
+}

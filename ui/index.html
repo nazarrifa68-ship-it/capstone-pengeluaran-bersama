@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Persetujuan Pengeluaran Bersama - Blockchain Capstone</title>
+    <style>
+        :root {
+            --bg-canvas: #f6f5f1;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1efe9;
+            --ink-primary: #18181b;
+            --ink-secondary: #52525b;
+            --border-subtle: #e2dfd7;
+            --border-control: #71717a;
+            --accent: #15803d;
+            --accent-hover: #166534;
+            --secondary: #3f3f46;
+            --secondary-hover: #27272a;
+            --focus-ring: #15803d;
+            --radius-card: 10px;
+            --radius-control: 6px;
+            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 28px 20px 48px;
+        }
+
+        .masthead {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-top: 4px solid var(--accent);
+            border-radius: var(--radius-card);
+            padding: 22px 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+        }
+
+        .masthead-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 0 0 4px;
+        }
+
+        h1 {
+            font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0 0 10px;
+            color: var(--ink-primary);
+        }
+
+        .contract-bar {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--ink-secondary);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-control);
+            padding: 6px 10px;
+            word-break: break-all;
+        }
+
+        .log {
+            padding: 14px 16px;
+            border-radius: var(--radius-control);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            display: none;
+            word-break: break-word;
+        }
+
+        .log.ok {
+            display: block;
+            background: #dcfce7;
+            color: #14532d;
+            border: 1px solid #86efac;
+        }
+
+        .log.err {
+            display: block;
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 820px) {
+            .workspace-grid {
+                grid-template-columns: minmax(280px, 1fr) minmax(380px, 1.35fr);
+                align-items: start;
+            }
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-card);
+            padding: 22px 24px;
+            box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin: 0 0 14px;
+            color: var(--ink-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .card-header h2 {
+            margin-bottom: 0;
+        }
+
+        .field-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            margin-bottom: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-control);
+            border-radius: var(--radius-control);
+            background: var(--bg-surface);
+            color: var(--ink-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.15s ease;
+        }
+
+        input::placeholder {
+            color: var(--ink-secondary);
+        }
+
+        .muted {
+            color: var(--ink-secondary);
+            font-size: 0.84rem;
+            line-height: 1.45;
+        }
+
+        a[href],
+        button,
+        select,
+        label[for] {
+            cursor: pointer;
+        }
+
+        button:disabled,
+        input:disabled,
+        select:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 10px 16px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-control);
+            background: var(--accent);
+            color: #ffffff;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background-color 0.15s ease;
+        }
+
+        button:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        button.secondary {
+            background: var(--secondary);
+            color: #ffffff;
+        }
+
+        button.secondary:hover:not(:disabled) {
+            background: var(--secondary-hover);
+        }
+
+        button.approve {
+            background: var(--accent);
+            min-height: 44px;
+            padding: 8px 14px;
+        }
+
+        button.approve:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            button:active:not(:disabled) {
+                transform: translateY(1px);
+            }
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-control);
+        }
+
+        table {
+            width: 100%;
+            min-width: 640px;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: middle;
+        }
+
+        th {
+            background: var(--bg-subtle);
+            color: var(--ink-primary);
+            font-weight: 700;
+            font-size: 0.82rem;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #faf9f6;
+        }
+
+        td:nth-child(2) {
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: var(--radius-control);
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .st-1 {
+            background: #fef3c7;
+            color: #78350f;
+        }
+
+        .st-2 {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .st-3 {
+            background: #dcfce7;
+            color: #14532d;
+        }
+
+        .page-footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--ink-secondary);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 16px 12px 36px;
+            }
+
+            .masthead,
+            .card {
+                padding: 18px 16px;
+            }
+
+            .button-row button {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="masthead">
+            <p class="masthead-eyebrow">Tata Kelola Pengeluaran Dua Pihak</p>
+            <h1>Buku Catatan Persetujuan Pengeluaran Bersama</h1>
+            <div class="contract-bar" id="infoKontrakText">Memuat info smart contract...</div>
+        </header>
+
+        <main>
+            <div id="pesanLog" class="log" role="status" aria-live="polite"></div>
+
+            <div class="workspace-grid">
+                <!-- PILIH AKTOR / PERAN -->
+                <section class="card" aria-labelledby="heading-aktor">
+                    <h2 id="heading-aktor">1. Pilih Pemain (Aktor Aktif)</h2>
+                    <div class="field-group">
+                        <label for="pilihAktor">Sedang bertindak sebagai siapa?</label>
+                        <select id="pilihAktor"></select>
+                    </div>
+                    <p class="muted" style="margin: 0;">Ganti peran di sini untuk menguji persetujuan dua pihak atau
+                        penolakan akun luar.</p>
+                </section>
+
+                <!-- FORM AJUKAN USULAN -->
+                <section class="card" aria-labelledby="heading-form">
+                    <h2 id="heading-form">2. Ajukan Usulan Pengeluaran Baru</h2>
+                    <div class="field-group">
+                        <label for="idUsulan">ID Usulan (Unik)</label>
+                        <input type="text" id="idUsulan" placeholder="Contoh: USULAN-2026-02" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="nominal">Nominal Dummy (Angka &gt; 0)</label>
+                        <input type="number" id="nominal" placeholder="Contoh: 7500000" />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="hashBukti">Hash Bukti Dokumen (Off-chain SHA-256)</label>
+                        <input type="text" id="hashBukti" placeholder="Contoh: 0xef2d127de37b942baad06145..." />
+                    </div>
+
+                    <div class="button-row">
+                        <button type="button" onclick="kirimUsulan()">Ajukan Usulan</button>
+                        <button type="button" class="secondary" onclick="isiDummy()">Isi Contoh Dummy #2</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- DAFTAR USULAN -->
+            <section class="card" aria-labelledby="heading-daftar">
+                <div class="card-header">
+                    <h2 id="heading-daftar">3. Daftar Usulan di Blockchain</h2>
+                    <button type="button" class="secondary" onclick="muatDaftar()">Refresh</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Usulan</th>
+                                <th>Nominal</th>
+                                <th>Org A</th>
+                                <th>Org B</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelUsulan">
+                            <tr>
+                                <td colspan="6" class="muted">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="page-footer">
+            Antarmuka lokal untuk verifikasi smart contract PersetujuanPengeluaran (Hardhat Local).
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+    <script>
+        let provider;
+        let infoKontrak;
+        const namaStatus = ["Belum Ada", "Diajukan", "Satu Persetujuan", "Disetujui Bersama"];
+
+        function tampilkanPesan(teks, tipe) {
+            const el = document.getElementById("pesanLog");
+            el.textContent = teks;
+            el.className = "log " + (tipe === "ok" ? "ok" : "err");
+        }
+
+        function isiDummy() {
+            document.getElementById("idUsulan").value = "USULAN-2026-02";
+            document.getElementById("nominal").value = "7500000";
+            document.getElementById("hashBukti").value = "0xef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d";
+        }
+
+        async function inisialisasi() {
+            try {
+                const res = await fetch("./contract-info.json?t=" + Date.now());
+                infoKontrak = await res.json();
+
+                provider = new ethers.JsonRpcProvider("http://127.0.0.1:8545", undefined, {
+                    cacheTimeout: -1
+                });
+                provider.pollingInterval = 100;
+
+                document.getElementById("infoKontrakText").textContent =
+                    "Alamat Kontrak: " + infoKontrak.alamatKontrak + " | Jaringan: Hardhat Local (8545)";
+
+                const select = document.getElementById("pilihAktor");
+                select.innerHTML = "";
+                const daftarPeran = [
+                    { label: "Organisasi A (" + infoKontrak.organisasiA.slice(0, 10) + "...)", addr: infoKontrak.organisasiA },
+                    { label: "Organisasi B (" + infoKontrak.organisasiB.slice(0, 10) + "...)", addr: infoKontrak.organisasiB },
+                    { label: "Orang Luar / Akun Tidak Sah (" + infoKontrak.orangLuar.slice(0, 10) + "...)", addr: infoKontrak.orangLuar }
+                ];
+
+                daftarPeran.forEach((p) => {
+                    const opt = document.createElement("option");
+                    opt.value = p.addr;
+                    opt.textContent = p.label;
+                    select.appendChild(opt);
+                });
+
+                await muatDaftar();
+            } catch (err) {
+                tampilkanPesan("Gagal terhubung ke Hardhat Node (127.0.0.1:8545). Pastikan node sudah dinyalakan!", "err");
+            }
+        }
+
+        async function ambilKontrakAktif() {
+            const alamatAktif = document.getElementById("pilihAktor").value;
+            const signer = await provider.getSigner(alamatAktif);
+            return new ethers.Contract(infoKontrak.alamatKontrak, infoKontrak.abi, signer);
+        }
+
+        async function kirimUsulan() {
+            const id = document.getElementById("idUsulan").value.trim();
+            const nominal = document.getElementById("nominal").value.trim();
+            const hash = document.getElementById("hashBukti").value.trim();
+
+            try {
+                const kontrak = await ambilKontrakAktif();
+                const tx = await kontrak.ajukanUsulan(id, BigInt(nominal || 0), hash);
+                const receipt = await tx.wait();
+                tampilkanPesan("SUKSES! Usulan '" + id + "' diajukan. Tx Hash: " + tx.hash + " (Block #" + receipt.blockNumber + ")", "ok");
+                await muatDaftar();
+            } catch (err) {
+                const alasan = err.reason || err.shortMessage || err.message;
+                tampilkanPesan("TRANSAKSI DITOLAK KONTRAK: " + alasan, "err");
+            }
+        }
+
+        async function setujui(id) {
+            try {
+                const kontrak = await ambilKontrakAktif();
+                const tx = await kontrak.setujuiUsulan(id);
+                const receipt = await tx.wait();
+                tampilkanPesan("SUKSES! Persetujuan untuk '" + id + "' dicatat. Tx Hash: " + tx.hash + " (Block #" + receipt.blockNumber + ")", "ok");
+                await muatDaftar();
+            } catch (err) {
+                const alasan = err.reason || err.shortMessage || err.message;
+                tampilkanPesan("TRANSAKSI DITOLAK KONTRAK: " + alasan, "err");
+            }
+        }
+
+        async function muatDaftar() {
+            const tbody = document.getElementById("tabelUsulan");
+            try {
+                const kontrakBaca = new ethers.Contract(infoKontrak.alamatKontrak, infoKontrak.abi, provider);
+                const semuaId = await kontrakBaca.ambilSemuaId();
+
+                if (semuaId.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="muted">Belum ada usulan tercatat.</td></tr>';
+                    return;
+                }
+
+                let barisHtml = "";
+                for (const id of semuaId) {
+                    const u = await kontrakBaca.ambilUsulan(id);
+                    const stNum = Number(u.status);
+                    barisHtml += `
+                        <tr>
+                            <td><strong>${u.idUsulan}</strong><br><span class="muted">${u.hashBukti.slice(0, 14)}...</span></td>
+                            <td>Rp ${Number(u.nominal).toLocaleString("id-ID")}</td>
+                            <td>${u.setujuOrgA ? "✅ Setuju" : "⏳ Belum"}</td>
+                            <td>${u.setujuOrgB ? "✅ Setuju" : "⏳ Belum"}</td>
+                            <td><span class="badge st-${stNum}">${namaStatus[stNum]}</span></td>
+                            <td><button type="button" class="approve" onclick="setujui('${u.idUsulan}')">Setujui</button></td>
+                        </tr>
+                    `;
+                }
+                tbody.innerHTML = barisHtml;
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="6" class="muted">Gagal memuat data dari kontrak.</td></tr>';
+            }
+        }
+
+        inisialisasi();
+    </script>
+</body>
+
+</html>
