@@ -96,4 +96,4 @@ Buka **dua terminal terpisah** di folder root proyek:
 ## 5. Catatan Penggunaan AI & Commit Final
 
 * **Penggunaan AI:** Bantuan AI digunakan untuk penyusunan kerangka awal *smart contract* Solidity, skrip pengujian Hardhat, perapian tata letak antarmuka (`ui/index.html`), dan penyusunan dokumentasi teknis. Seluruh kode telah diuji dan diverifikasi oleh tim pengembang.
-* **Commit Final:** *(Isi dengan hash commit terakhir setelah melakukan `git push` ke repositori GitHub)*.
+* **Commit Final:** *(c0d3642)*.
